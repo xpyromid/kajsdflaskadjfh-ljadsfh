@@ -1,0 +1,100 @@
+<!-- ultimate game stash file -->
+<!-- shxyder -->
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/TemplateData/style.css"
+    />
+    <style>
+      body {
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+      }
+      #gameContainer {
+        width: 100vw;
+        height: 100vh;
+        background: black;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/TemplateData/UnityProgress.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/Build/UnityLoader.js"></script>
+    <script>
+      var gameInstance = UnityLoader.instantiate(
+        "gameContainer",
+        "https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/Build/death_run_wasm_v1.json",
+        {
+          onProgress: UnityProgress,
+          Module: {
+            onRuntimeInitialized: function () {
+              UnityProgress(gameInstance, "complete");
+            },
+          },
+        }
+      );
+    </script>
+    <script src="https://cdn.jsdelivr.net/gh/amazing6ox/okimfine@main/api.js"></script>
+    <style type="text/css">
+      #button {
+        display: none;
+      }
+      .imgb_vis {
+        animation: imgb-animation 7s linear;
+      }
+      @keyframes imgb-animation {
+        10% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(100px);
+        }
+        90% {
+          transform: translateX(100px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gameContainer"></div>
+  </body>
+</html>
+
+<!-- Deledao Bypasser: fake loading screen (always 3 seconds).
+     Paste this right after the opening <body> tag of a game page so it covers the game from the start.
+     Change SECONDS below if you ever want a different length. -->
+<script>
+(function () {
+  var SECONDS = 3;
+
+  var style = document.createElement("style");
+  style.textContent =
+    "#dbp-load{position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;flex-direction:column;" +
+    "align-items:center;justify-content:center;gap:22px;transition:opacity .3s}" +
+    "#dbp-load.dbp-out{opacity:0;pointer-events:none}" +
+    "#dbp-load .dbp-ring{width:54px;height:54px;border:4px solid #2b2b2b;border-top-color:#9b7bff;border-radius:50%;" +
+    "animation:dbp-spin .9s linear infinite}" +
+    "#dbp-load .dbp-name{font:800 18px Unbounded,'Arial Black',system-ui,sans-serif;color:#f4f4f4;letter-spacing:-.02em}" +
+    "#dbp-load .dbp-sub{font:400 13px Sora,system-ui,sans-serif;color:#8a8a8a;margin-top:-12px}" +
+    "@keyframes dbp-spin{to{transform:rotate(360deg)}}" +
+    "@media (prefers-reduced-motion:reduce){#dbp-load .dbp-ring{animation-duration:2.5s}}";
+  document.documentElement.appendChild(style);
+
+  var box = document.createElement("div");
+  box.id = "dbp-load";
+  box.innerHTML = '<div class="dbp-ring"></div><div class="dbp-name">Deledao Bypasser</div><div class="dbp-sub">Loading...</div>';
+  document.documentElement.appendChild(box);
+
+  var prevOverflow = document.documentElement.style.overflow;
+  document.documentElement.style.overflow = "hidden";
+
+  setTimeout(function () {
+    box.classList.add("dbp-out");
+    document.documentElement.style.overflow = prevOverflow;
+    setTimeout(function () { box.remove(); style.remove(); }, 350);
+  }, SECONDS * 1000);
+})();
+</script>
